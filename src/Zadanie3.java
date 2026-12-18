@@ -1,7 +1,11 @@
-import java.util.*;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.stream.Collectors;
 
-public class Main {
+public class Zadanie3 {
     public Map<String, Double> getHighPayingDepartments(List<Employee> employees) {
         Map<String, Double> averages = employees.stream()
                 .collect(Collectors.groupingBy(Employee::getDepartment, LinkedHashMap::new,
@@ -15,8 +19,7 @@ public class Main {
         return result;
     }
 
-    public static void main(String[] args) {
-        Main tasks = new Main();
+    public static void run() {
         List<Employee> employees = Arrays.asList(
                 new Employee("Anna Kowalska", "IT", 8000.00),
                 new Employee("Jan Nowak", "IT", 7500.00),
@@ -34,8 +37,8 @@ public class Main {
                 new Employee("Adam Pawlak", "Sprzedaż", 6200.00)
         );
 
-        System.out.println("Zadanie 3");
-        tasks.getHighPayingDepartments(employees).forEach((department, average) ->
+        System.out.println("\nZadanie 3");
+        new Zadanie3().getHighPayingDepartments(employees).forEach((department, average) ->
                 System.out.printf(Locale.ROOT, "%s = %.2f%n", department, average));
     }
 }
